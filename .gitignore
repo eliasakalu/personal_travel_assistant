@@ -1,16 +1,12 @@
-# Ignore the virtual environment
+# Ignore the virtual environment in the root
 myenv/
 
-# Ignore environment variables/secrets
-.env
+# Ignore .env files anywhere in the project
+**/.env
 
-# Ignore Python bytecode and cache
-__pycache__/
+# Ignore all pycache folders anywhere
+**/__pycache__/
 *.py[cod]
-*$py.class
 
-# Ignore MeTTa temporary or log files (if any are generated)
+# Ignore any local MeTTa logs or temp files
 *.log
-
-# OS-specific files
-.DS_Store
