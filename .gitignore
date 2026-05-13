@@ -1,12 +1,16 @@
-# Virtual Environment
+# Ignore the virtual environment
 myenv/
 
-# Environment Variables (Secrets)
+# Ignore environment variables/secrets
 .env
 
-# Python cache
+# Ignore Python bytecode and cache
 __pycache__/
 *.py[cod]
+*$py.class
 
-# OS generated files
+# Ignore MeTTa temporary or log files (if any are generated)
+*.log
+
+# OS-specific files
 .DS_Store
