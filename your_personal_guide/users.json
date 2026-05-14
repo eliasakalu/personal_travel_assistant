@@ -1,0 +1,32 @@
+{
+  "kalab": {
+    "password": "123456",
+    "profile": {
+      "budget": "1000",
+      "daily_limit": "15",
+      "passport": "ET",
+      "dietary": "halal",
+      "travel_style": "relaxing",
+      "hotel_preference": "luxury",
+      "group_size": "family",
+      "max_travel_hours": "5",
+      "altitude_limit": "30000",
+      "language": "english"
+    }
+  },
+  "elias": {
+    "password": "123456",
+    "profile": {
+      "budget": "5000",
+      "daily_limit": "120",
+      "passport": "ET",
+      "dietary": "halal",
+      "travel_style": "cultural",
+      "hotel_preference": "mid-range",
+      "group_size": "solo",
+      "max_travel_hours": "4",
+      "altitude_limit": "3000",
+      "language": "english"
+    }
+  }
+}

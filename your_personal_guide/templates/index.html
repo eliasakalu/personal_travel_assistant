@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>YourGuide</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(145deg, #0f172a 0%, #1e3a5f 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .phone {
+      width: 100%;
+      max-width: 390px;
+      background: #ffffff;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 32px 64px rgba(0,0,0,0.4);
+    }
+
+    .phone-top {
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      padding: 40px 24px 32px;
+      text-align: center;
+      color: white;
+    }
+
+    .logo { font-size: 30px; font-weight: 800; letter-spacing: -1px; }
+    .logo span { color: #bae6fd; }
+    .tagline { font-size: 13px; opacity: 0.85; margin-top: 4px; }
+
+    .phone-body { padding: 24px 20px 32px; }
+
+    .tabs {
+      display: flex;
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 22px;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 9px;
+      text-align: center;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: #94a3b8;
+      transition: all 0.2s;
+    }
+
+    .tab.active {
+      background: white;
+      color: #1e3a5f;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-top: 14px;
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 14px;
+      color: #1e293b;
+      background: #f8fafc;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      -webkit-appearance: none;
+    }
+
+    input:focus, select:focus {
+      border-color: #1d4ed8;
+      background: #fff;
+    }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .divider {
+      font-size: 10px;
+      font-weight: 700;
+      color: #94a3b8;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin: 20px 0 4px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 22px;
+      letter-spacing: 0.3px;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn:active { transform: scale(0.98); opacity: 0.9; }
+
+    .error-box {
+      background: #fef2f2;
+      color: #dc2626;
+      padding: 10px 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      margin-top: 12px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+<div class="phone">
+  <div class="phone-top">
+    <div class="logo">Your<span>Guide</span></div>
+    <div class="tagline">AI-powered personal travel guardian</div>
+  </div>
+
+  <div class="phone-body">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('login')">Login</div>
+      <div class="tab" onclick="switchTab('register')">Register</div>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="section active" id="login-section">
+      <label>Username</label>
+      <input type="text" id="l-user" placeholder="your username" autocomplete="username">
+
+      <label>Password</label>
+      <input type="password" id="l-pass" placeholder="your password" autocomplete="current-password">
+
+      <button class="btn" onclick="doLogin()">Login</button>
+      <div class="error-box" id="login-err"></div>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="section" id="register-section">
+      <div class="divider">Account</div>
+
+      <label>Username</label>
+      <input type="text" id="r-user" placeholder="e.g. elias">
+
+      <label>Password</label>
+      <input type="password" id="r-pass" placeholder="choose a password">
+
+      <div class="divider">Travel Profile</div>
+
+      <div class="row">
+        <div>
+          <label>Budget (USD)</label>
+          <input type="number" id="r-budget" placeholder="5000">
+        </div>
+        <div>
+          <label>Daily Max (USD)</label>
+          <input type="number" id="r-daily" placeholder="120">
+        </div>
+      </div>
+
+      <label>Passport (country code)</label>
+      <input type="text" id="r-passport" placeholder="ET, US, UK...">
+
+      <div class="row">
+        <div>
+          <label>Diet</label>
+          <select id="r-diet">
+            <option value="halal">Halal</option>
+            <option value="vegan">Vegan</option>
+            <option value="vegetarian">Vegetarian</option>
+            <option value="none">No restriction</option>
+          </select>
+        </div>
+        <div>
+          <label>Travel Style</label>
+          <select id="r-style">
+            <option value="cultural">Cultural</option>
+            <option value="adventure">Adventure</option>
+            <option value="relaxing">Relaxing</option>
+            <option value="beach">Beach</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Hotel Tier</label>
+          <select id="r-hotel">
+            <option value="budget">Budget</option>
+            <option value="mid-range" selected>Mid-range</option>
+            <option value="luxury">Luxury</option>
+          </select>
+        </div>
+        <div>
+          <label>Group</label>
+          <select id="r-group">
+            <option value="solo">Solo</option>
+            <option value="couple">Couple</option>
+            <option value="family">Family</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Max Hours/Day</label>
+          <input type="number" id="r-hours" placeholder="4" min="1" max="12">
+        </div>
+        <div>
+          <label>Altitude Limit (m)</label>
+          <input type="number" id="r-alt" placeholder="3000">
+        </div>
+      </div>
+
+      <label>Language</label>
+      <input type="text" id="r-lang" placeholder="english">
+
+      <button class="btn" onclick="doRegister()">Create Account</button>
+      <div class="error-box" id="reg-err"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function switchTab(t) {
+    document.querySelectorAll('.tab').forEach((el, i) => {
+      el.classList.toggle('active', (t === 'login' && i === 0) || (t === 'register' && i === 1));
+    });
+    document.getElementById('login-section').classList.toggle('active', t === 'login');
+    document.getElementById('register-section').classList.toggle('active', t === 'register');
+  }
+
+  async function doLogin() {
+    const err = document.getElementById('login-err');
+    err.style.display = 'none';
+    const res = await fetch('/login', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        username: document.getElementById('l-user').value.trim(),
+        password: document.getElementById('l-pass').value.trim()
+      })
+    });
+    const data = await res.json();
+    if (data.error) { err.textContent = data.error; err.style.display = 'block'; }
+    else window.location.href = '/';
+  }
+
+  async function doRegister() {
+    const err = document.getElementById('reg-err');
+    err.style.display = 'none';
+    const profile = {
+      budget:           document.getElementById('r-budget').value  || '3000',
+      daily_limit:      document.getElementById('r-daily').value   || '100',
+      passport:         document.getElementById('r-passport').value.trim().toUpperCase() || 'ET',
+      dietary:          document.getElementById('r-diet').value,
+      travel_style:     document.getElementById('r-style').value,
+      hotel_preference: document.getElementById('r-hotel').value,
+      group_size:       document.getElementById('r-group').value,
+      max_travel_hours: document.getElementById('r-hours').value   || '4',
+      altitude_limit:   document.getElementById('r-alt').value     || '3000',
+      language:         document.getElementById('r-lang').value.trim() || 'english',
+    };
+    const res = await fetch('/register', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        username: document.getElementById('r-user').value.trim(),
+        password: document.getElementById('r-pass').value.trim(),
+        profile
+      })
+    });
+    const data = await res.json();
+    if (data.error) { err.textContent = data.error; err.style.display = 'block'; }
+    else window.location.href = '/';
+  }
+</script>
+</body>
+</html>

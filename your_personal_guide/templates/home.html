@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>YourGuide</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px;
+    }
+
+    .phone {
+      width: 100%;
+      max-width: 390px;
+      background: #f8fafc;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 32px 64px rgba(0,0,0,0.5);
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      padding: 20px 20px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-left .logo { font-size: 22px; font-weight: 800; color: white; letter-spacing: -0.5px; }
+    .header-left .logo span { color: #bae6fd; }
+    .header-left .welcome { font-size: 12px; color: rgba(255,255,255,0.75); margin-top: 2px; }
+
+    .logout-btn {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ── Hero search ── */
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      padding: 0 20px 24px;
+    }
+
+    .search-box {
+      background: white;
+      border-radius: 14px;
+      padding: 4px 4px 4px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    .search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      color: #1e293b;
+      background: transparent;
+      padding: 10px 0;
+    }
+
+    .search-btn {
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      border: none;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+
+    .search-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* ── Quick chips ── */
+    .chips {
+      display: flex;
+      gap: 8px;
+      padding: 14px 20px 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      white-space: nowrap;
+      background: white;
+      border: 1.5px solid #e2e8f0;
+      color: #475569;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .chip:hover { border-color: #1d4ed8; color: #1d4ed8; background: #eff6ff; }
+
+    /* ── Section headers ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px 10px;
+    }
+
+    .section-title { font-size: 15px; font-weight: 700; color: #1e293b; }
+
+    /* ── Destination cards (horizontal scroll) ── */
+    .dest-scroll {
+      display: flex;
+      gap: 12px;
+      padding: 0 20px 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .dest-scroll::-webkit-scrollbar { display: none; }
+
+    .dest-card {
+      flex-shrink: 0;
+      width: 140px;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+
+    .dest-card:active { transform: scale(0.97); }
+
+    .dest-card img {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dest-card .dest-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+      color: white;
+      padding: 20px 10px 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* ── Loading spinner ── */
+    .spinner {
+      display: none;
+      text-align: center;
+      padding: 30px 20px;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    .spin {
+      width: 28px; height: 28px;
+      border: 3px solid #e2e8f0;
+      border-top-color: #1d4ed8;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin: 0 auto 10px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Result card ── */
+    .result { padding: 16px 20px 32px; display: none; }
+
+    .result-header {
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      border-radius: 14px;
+      padding: 16px;
+      color: white;
+      margin-bottom: 14px;
+    }
+
+    .result-header h2 { font-size: 18px; font-weight: 800; }
+    .result-header p  { font-size: 12px; opacity: 0.85; margin-top: 3px; }
+
+    /* ── Check badges ── */
+    .checks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .check-badge {
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .check-badge.pass { background: #dcfce7; color: #166534; }
+    .check-badge.fail { background: #fee2e2; color: #991b1b; }
+
+    /* ── Blocked message ── */
+    .blocked {
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      border-radius: 14px;
+      padding: 16px;
+      color: #991b1b;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    /* ── Day cards ── */
+    .day-card {
+      background: white;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    }
+
+    .day-num {
+      font-size: 10px;
+      font-weight: 700;
+      color: #1d4ed8;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .day-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 3px 0 8px;
+    }
+
+    .activity {
+      font-size: 12px;
+      color: #475569;
+      padding: 4px 0 4px 10px;
+      border-left: 2px solid #e2e8f0;
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+
+    .tip {
+      background: #fffbeb;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 11px;
+      color: #92400e;
+      margin-top: 8px;
+    }
+
+    /* ── Destination image ── */
+    .dest-hero-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    /* ── Flight link ── */
+    .flight-btn {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      margin-bottom: 10px;
+      transition: opacity 0.2s;
+    }
+
+    .flight-btn:active { opacity: 0.85; }
+  </style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-left">
+      <div class="logo">Your<span>Guide</span></div>
+      <div class="welcome">Welcome, {{ username }}</div>
+    </div>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+
+  <!-- Search hero -->
+  <div class="hero">
+    <div class="search-box">
+      <input type="text" id="queryInput"
+        placeholder="Where do you want to go?"
+        onkeydown="if(event.key==='Enter') planTrip()">
+      <button class="search-btn" id="searchBtn" onclick="planTrip()">Plan</button>
+    </div>
+  </div>
+
+  <!-- Quick suggestion chips -->
+  <div class="chips">
+    <div class="chip" onclick="quick('5 days in Istanbul for culture and food')">Istanbul</div>
+    <div class="chip" onclick="quick('7 days in Nairobi for safari adventure')">Nairobi</div>
+    <div class="chip" onclick="quick('4 days in Tbilisi for history and food')">Tbilisi</div>
+    <div class="chip" onclick="quick('5 days in Addis Ababa')">Addis Ababa</div>
+    <div class="chip" onclick="quick('3 days in Paris')">Paris</div>
+  </div>
+
+  <!-- Popular destinations scroll -->
+  <div class="section-header">
+    <span class="section-title">Popular Destinations</span>
+  </div>
+  <div class="dest-scroll">
+    <div class="dest-card" onclick="quick('5 days in Istanbul for culture and food')">
+      <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=300&q=80" alt="Istanbul">
+      <div class="dest-label">Istanbul</div>
+    </div>
+    <div class="dest-card" onclick="quick('6 days in Nairobi for wildlife adventure')">
+      <img src="https://images.unsplash.com/photo-1611348524140-53c9a25263d6?w=300&q=80" alt="Nairobi">
+      <div class="dest-label">Nairobi</div>
+    </div>
+    <div class="dest-card" onclick="quick('5 days in Tbilisi for history and relaxing')">
+      <img src="https://images.unsplash.com/photo-1567171466295-4afa63d45416?w=300&q=80" alt="Tbilisi">
+      <div class="dest-label">Tbilisi</div>
+    </div>
+    <div class="dest-card" onclick="quick('4 days in Addis Ababa for cultural experience')">
+      <img src="https://images.unsplash.com/photo-1580746738099-b2d1b41b8d21?w=300&q=80" alt="Addis Ababa">
+      <div class="dest-label">Addis Ababa</div>
+    </div>
+    <div class="dest-card" onclick="quick('5 days in Marrakech for food and culture')">
+      <img src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=300&q=80" alt="Marrakech">
+      <div class="dest-label">Marrakech</div>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div class="spinner" id="spinner">
+    <div class="spin"></div>
+    Verifying your trip with MeTTa...
+  </div>
+
+  <!-- Result area -->
+  <div class="result" id="result">
+
+    <!-- Destination image (loaded dynamically) -->
+    <img id="destImg" class="dest-hero-img" alt="Destination">
+
+    <!-- Blocked message -->
+    <div class="blocked" id="blockedBox"></div>
+
+    <!-- Result header -->
+    <div class="result-header" id="resultHeader" style="display:none">
+      <h2 id="resultTitle"></h2>
+      <p id="resultSummary"></p>
+    </div>
+
+    <!-- Check badges -->
+    <div class="checks" id="checksBox"></div>
+
+    <!-- Flight search link -->
+    <a id="flightLink" class="flight-btn" target="_blank" style="display:none">
+      Search Flights
+    </a>
+
+    <!-- Itinerary days -->
+    <div id="itineraryBox"></div>
+
+  </div>
+
+</div>
+
+<script>
+  // Destination images from Unsplash (free, no API key needed)
+  const destImages = {
+    'istanbul':    'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=600&q=80',
+    'nairobi':     'https://images.unsplash.com/photo-1611348524140-53c9a25263d6?w=600&q=80',
+    'tbilisi':     'https://images.unsplash.com/photo-1567171466295-4afa63d45416?w=600&q=80',
+    'addis-ababa': 'https://images.unsplash.com/photo-1580746738099-b2d1b41b8d21?w=600&q=80',
+    'marrakech':   'https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=600&q=80',
+    'paris':       'https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=600&q=80',
+    'new-york':    'https://images.unsplash.com/photo-1485871981521-5b1fd3805eee?w=600&q=80',
+    'default':     'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600&q=80',
+  };
+
+  function quick(text) {
+    document.getElementById('queryInput').value = text;
+    planTrip();
+  }
+
+  async function planTrip() {
+    const query = document.getElementById('queryInput').value.trim();
+    if (!query) return;
+
+    // Show spinner, hide previous result
+    document.getElementById('spinner').style.display = 'block';
+    document.getElementById('result').style.display  = 'none';
+    document.getElementById('searchBtn').disabled    = true;
+
+    try {
+      const res  = await fetch('/plan', {
+        method:  'POST',
+        headers: {'Content-Type': 'application/json'},
+        body:    JSON.stringify({ query })
+      });
+      const data = await res.json();
+
+      document.getElementById('spinner').style.display = 'none';
+      document.getElementById('result').style.display  = 'block';
+      document.getElementById('searchBtn').disabled    = false;
+
+      renderResult(data);
+
+    } catch (e) {
+      document.getElementById('spinner').style.display = 'none';
+      document.getElementById('searchBtn').disabled    = false;
+      alert('Something went wrong. Please try again.');
+    }
+  }
+
+  function renderResult(data) {
+    const destKey  = (data.destination || '').toLowerCase();
+    const imgSrc   = destImages[destKey] || destImages['default'];
+    const destImg  = document.getElementById('destImg');
+    const blocked  = document.getElementById('blockedBox');
+    const header   = document.getElementById('resultHeader');
+    const title    = document.getElementById('resultTitle');
+    const summary  = document.getElementById('resultSummary');
+    const checks   = document.getElementById('checksBox');
+    const itin     = document.getElementById('itineraryBox');
+    const flight   = document.getElementById('flightLink');
+
+    // Show destination image always
+    destImg.src          = imgSrc;
+    destImg.style.display = 'block';
+
+    // Render check badges
+    checks.innerHTML = '';
+    if (data.checks) {
+      const labels = { Visa: 'Visa', Altitude: 'Altitude', Dietary: 'Dietary', Budget: 'Budget' };
+      Object.entries(data.checks).forEach(([k, v]) => {
+        const b = document.createElement('div');
+        b.className = `check-badge ${v ? 'pass' : 'fail'}`;
+        b.innerHTML = `<span>${v ? '✓' : '✗'}</span> ${labels[k] || k}`;
+        checks.appendChild(b);
+      });
+    }
+
+    if (!data.approved) {
+      // Blocked
+      blocked.textContent  = `Trip blocked: ${data.message}`;
+      blocked.style.display = 'block';
+      header.style.display  = 'none';
+      flight.style.display  = 'none';
+      itin.innerHTML        = '';
+      return;
+    }
+
+    // Approved
+    blocked.style.display = 'none';
+    header.style.display  = 'block';
+    title.textContent     = `${data.destination} · ${data.days} days`;
+    summary.textContent   = data.summary || '';
+
+    // Flight search link — opens Google Flights
+    const cityName = data.destination || '';
+    flight.href          = `https://www.google.com/travel/flights?q=flights+to+${encodeURIComponent(cityName)}`;
+    flight.style.display = 'block';
+    flight.textContent   = `Search Flights to ${cityName}`;
+
+    // Render itinerary
+    itin.innerHTML = '';
+    if (data.itinerary && data.itinerary.length) {
+      data.itinerary.forEach(day => {
+        const card = document.createElement('div');
+        card.className = 'day-card';
+
+        const acts = (day.activities || []).map(a =>
+          `<div class="activity">${a}</div>`
+        ).join('');
+
+        const tip = day.local_tip
+          ? `<div class="tip">Tip: ${day.local_tip}</div>`
+          : '';
+
+        card.innerHTML = `
+          <div class="day-num">Day ${day.day}</div>
+          <div class="day-title">${day.title}</div>
+          ${acts}
+          ${tip}
+        `;
+        itin.appendChild(card);
+      });
+    }
+  }
+
+  async function logout() {
+    await fetch('/logout');
+    window.location.href = '/';
+  }
+</script>
+</body>
+</html>
