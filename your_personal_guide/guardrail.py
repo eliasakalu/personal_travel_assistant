@@ -65,13 +65,13 @@ class Guardrail:
                 Each element represents one day with this exact structure:
                 {{
                 "day": 1,
-                "title": "short catchy day title",
+                "title": "short catchy day title cool",
                 "activities": [
                     "Activity — brief description (Xh)",
                     "Activity — brief description (Xh)",
                     "Activity — brief description (Xh)"
                 ],
-                "local_tip": "one insider tip for this day"
+                "link_for_book": "link for booking site for ticket ethiopian airline or any other"
 }}
 
                 Generate exactly {days} day objects. Be specific, creative, and practical."""
@@ -152,11 +152,11 @@ class Guardrail:
             return itinerary
 
         except json.JSONDecodeError as e:
-            print(f"  JSON parse error: {e} — using fallback.")
+            print(f" JSON parse error: {e} — using fallback.")
             return self._fallback_itinerary(intent)
 
         except Exception as e:
-            print(f"  AI planner error: {e} — using fallback.")
+            print(f" AI planner error: {e} — using fallback.")
             return self._fallback_itinerary(intent)
 
     def _fallback_itinerary(self, intent: TravelIntent) -> list:

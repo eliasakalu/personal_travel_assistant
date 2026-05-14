@@ -10,10 +10,9 @@ from pathlib import Path
 
 class TravelIntent(BaseModel):
     # Structured travel intent extracted from a natural-language request.
-
     user: str = Field(
         default="user_elias",
-        description="The user making the request. Always 'user_elias'."
+        description="The user making the request. "
     )
     destination: str = Field(
         description=(
@@ -70,7 +69,7 @@ class IntentParser:
                 - always include all 4 sub_actions
                 - interests from: cultural, food, adventure, relaxing, beach, religious, shopping, nature
                 - if no interests mentioned, default to ['cultural']
-                - extract only what is stated, do not invent details"""
+                - extract only what is stated, do not invent details or hallucinate"""
             ),
             ("human", "Extract the travel intent from: {query}")
         ])

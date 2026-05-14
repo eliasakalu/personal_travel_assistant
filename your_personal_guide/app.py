@@ -11,7 +11,7 @@ from intent_parser import IntentParser
 from guardrail import Guardrail, TripPlan
 
 app = Flask(__name__)
-app.secret_key = "yourguide-2025"
+app.secret_key = "yourguide-2026"
 
 # Simple JSON file as user storage 
 USERS_FILE = Path(__file__).parent / "users.json"

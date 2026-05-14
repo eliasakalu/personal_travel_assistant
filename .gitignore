@@ -10,3 +10,5 @@ myenv/
 
 # Ignore any local MeTTa logs or temp files
 *.log
+
+user.json
