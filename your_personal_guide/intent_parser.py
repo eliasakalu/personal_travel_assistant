@@ -69,7 +69,16 @@ class IntentParser:
                 - always include all 4 sub_actions
                 - interests from: cultural, food, adventure, relaxing, beach, religious, shopping, nature
                 - if no interests mentioned, default to ['cultural']
-                - extract only what is stated, do not invent details or hallucinate"""
+                - extract only what is stated, do not invent details or hallucinate
+
+                 TYPO CORRECTION RULE:
+                - If the destination has a spelling mistake, silently correct it to the
+                nearest real city name before returning.
+                - Examples: 'Istambul' -> 'istanbul', 'Nairobii' -> 'nairobi',
+                'Tokio' -> 'tokyo', 'Dubaii' -> 'dubai'
+                - Never return a misspelled city. Always return the correct spelling.
+ 
+            """
             ),
             ("human", "Extract the travel intent from: {query}")
         ])
