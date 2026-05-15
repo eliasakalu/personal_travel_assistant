@@ -4,10 +4,10 @@
 ;; Check visa
 ;; checks if user can enter destination
 ;; --------------------------------------------------
-(= (check-visa $user $dest $days)
+(= (check-visa $user $dest)
    (match &self (passport $user $passport)
-      (match &self (visa-free $passport $dest $max-days)
-         (<= $days $max-days))))
+      (match &self (visa-free $passport $dest $days)
+         True)))
 
 
 ;; --------------------------------------------------
